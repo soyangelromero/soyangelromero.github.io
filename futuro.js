@@ -87,7 +87,7 @@
         a = limitar(a + luz * .5 + bulto * .6);
         if (bulto > .35 && !tono) tono = 1;
         // Bajo los párrafos los números casi se apagan para que se lea bien.
-        a *= 1 - .87 * suave(limitar((y - texto + 50) / 70));
+        a *= 1 - .92 * suave(limitar((y - texto + 50) / 70));
         const m = escala * (1 + bulto * .7 + luz * .18);
         g.globalAlpha = a;
         g.drawImage(letras, cifras[i] * LADO, tono * LADO, LADO, LADO, x - m / 2, y - m / 2, m, m);
