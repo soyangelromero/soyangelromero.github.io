@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=3">
+<link rel="stylesheet" href="estilos.css?v=4">
 </head>
 <body>
 <a class="saltar" href="#proyectos">Ir a los proyectos</a>
@@ -32,31 +32,16 @@
 
 <main>
 <section class="portada tinta" id="inicio">
+  <h1 aria-label="Bienvenido al futuro."><span aria-hidden="true">Bienvenido al <span class="palabra">fu<span id="par"><i>t</i><i>u</i></span>ro.</span></span></h1>
   <div class="presentacion">
-    <h1><span>Soy Angel Romero,</span> programador.</h1>
-    <p>Vivo en Aguachica, Cesar, y estudio Ingeniería de Sistemas en la UNAD. Empecé con la página web de una iglesia, después hice software contable para un taller y hoy trabajo en el área de sistemas de una clínica.</p>
+    <p>Soy Angel Romero, programador de Aguachica, Cesar. Empecé con la página web de una iglesia, seguí con software contable para un taller y hoy trabajo en una clínica. También estudio Ingeniería de Sistemas en la UNAD.</p>
+    <p>¿Vio las dos letras al revés? Uno de mis programas busca errores así en las facturas. <button id="repetir" type="button">Ver otra vez</button></p>
     <div class="acciones">
       <a class="boton" href="#proyectos">Ver proyectos</a>
       <a class="enlace" href="Angel-Romero-CV.pdf">Hoja de vida en PDF</a>
     </div>
   </div>
-
-  <div class="juego">
-    <div class="pila">
-    <span class="copia amarilla" aria-hidden="true"></span>
-    <span class="copia azul" aria-hidden="true"></span>
-    <div class="hoja">
-      <div class="hoja-cabeza"><b>Factura FED10035</b><span id="sello" class="sello mal">Con diferencias</span></div>
-      <p class="rotulo">Autorización en el PDF</p>
-      <div class="numero" id="correcto"></div>
-      <p class="rotulo">Número reportado en la factura</p>
-      <div class="numero" id="escrito" role="group" aria-label="Número reportado, toque un dígito para cambiarlo"></div>
-      <p class="veredicto" id="veredicto" aria-live="polite"></p>
-      <div class="hoja-pie"><span>Toque los dígitos de abajo para cambiarlos.</span><button id="corregir" type="button">Corregir</button></div>
-    </div>
-    </div>
-    <p class="nota">Uno de mis programas busca números mal copiados en las facturas de la clínica. Esta es una versión pequeña para probar, con datos ficticios.</p>
-  </div>
+  <img class="retrato" src="img/angel.webp" width="465" height="594" alt="Angel Romero">
 </section>
 
 <section class="banda" id="proyectos">
@@ -74,6 +59,22 @@
       <p class="con">JavaScript, Web Workers, WebAssembly, OCR</p>
       </div>
     </div>
+  <div class="juego">
+    <div class="pila">
+    <span class="copia amarilla" aria-hidden="true"></span>
+    <span class="copia azul" aria-hidden="true"></span>
+    <div class="hoja">
+      <div class="hoja-cabeza"><b>Factura FED10035</b><span id="sello" class="sello mal">Con diferencias</span></div>
+      <p class="rotulo">Autorización en el PDF</p>
+      <div class="numero" id="correcto"></div>
+      <p class="rotulo">Número reportado en la factura</p>
+      <div class="numero" id="escrito" role="group" aria-label="Número reportado, toque un dígito para cambiarlo"></div>
+      <p class="veredicto" id="veredicto" aria-live="polite"></p>
+      <div class="hoja-pie"><span>Toque los dígitos de abajo para cambiarlos.</span><button id="corregir" type="button">Corregir</button></div>
+    </div>
+    </div>
+    <p class="nota">Versión pequeña para probar, con datos ficticios.</p>
+  </div>
     <figure><button class="ampliar" type="button"><picture><source media="(max-width:600px)" srcset="img/verificador-m.webp" width="836" height="814"><img src="img/verificador.webp" width="1600" height="851" alt="Verificador: una factura con dos dígitos al revés en el número de autorización, resaltados en rojo"></picture></button></figure>
   </article>
 
@@ -180,7 +181,6 @@
 </main>
 
 <footer class="banda tinta contacto" id="contacto">
-  <img loading="lazy" src="img/angel.webp" width="465" height="594" alt="Angel Romero">
   <div>
     <h2>Contacto</h2>
     <p>Busco trabajo como desarrollador junior. Respondo por correo o LinkedIn.</p>
@@ -194,6 +194,6 @@
 </footer>
 
 <dialog id="visor" aria-label="Captura ampliada"><button type="button" id="cerrar">Cerrar</button><div><img alt=""></div></dialog>
-<script src="app.js?v=2"></script>
+<script src="app.js?v=4"></script>
 </body>
 </html>

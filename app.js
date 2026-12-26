@@ -1,6 +1,29 @@
 'use strict';
 {
-  // Portada: compara dos números de autorización y explica en palabras qué falla.
+  // Portada: el titular llega con dos letras al revés y se corrige.
+  const par = document.getElementById('par'), quieto = matchMedia('(prefers-reduced-motion:reduce)');
+  let espera;
+  function dañar() {
+    clearTimeout(espera);
+    par.getAnimations({ subtree: true }).forEach(a => a.cancel());
+    // El trazo es la marca que usan los correctores de textos para «invertir estas letras».
+    par.innerHTML = '<i>u</i><i>t</i><svg viewBox="0 0 100 100" preserveAspectRatio="none"><path pathLength="1" stroke-dasharray="1" d="M-3 62C-9 14 50 -4 61 20C68 38 55 74 62 92C70 112 109 104 103 44"/></svg>';
+    par.className = '';
+    par.querySelector('path').animate({ strokeDashoffset: [1, 0], opacity: [0, 1, 1] }, { duration: quieto.matches ? 0 : 650, delay: 700, fill: 'backwards', easing: 'ease-in-out' });
+    espera = setTimeout(corregir, 2700);
+  }
+  async function corregir() {
+    const [u, t, marca] = par.children, cruzar = (e, x, y) => e.animate(
+      { transform: ['none', `translate(${x / 2}px,${y}em)`, `translate(${x}px)`] }, { duration: quieto.matches ? 0 : 700, easing: 'ease-in-out' }).finished;
+    try { await Promise.all([cruzar(u, t.offsetWidth, -.32), cruzar(t, -u.offsetWidth, .32)]); } catch { return; }
+    t.after(u);
+    marca.remove();
+    par.className = 'arreglado';
+  }
+  document.getElementById('repetir').onclick = dañar;
+  dañar();
+
+  // Verificador de muestra: compara dos números de autorización y explica en palabras qué falla.
   const correcto = '300100474';
   let escrito = [...'300100447'];
   const $ = id => document.getElementById(id);
