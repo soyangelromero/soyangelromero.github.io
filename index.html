@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angel Romero, desarrollador de software</title>
+<meta name="description" content="Portafolio de Angel Romero: software para una clínica, un observatorio de 1.104 municipios de Colombia y aplicaciones de código abierto.">
+<meta name="theme-color" content="#ffc7d3">
+<link rel="canonical" href="https://soyangelromero.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:url" content="https://soyangelromero.github.io/">
+<meta property="og:title" content="Angel Romero, desarrollador de software">
+<meta property="og:description" content="Software para una clínica, datos públicos de 1.104 municipios y aplicaciones de código abierto.">
+<meta property="og:image" content="https://soyangelromero.github.io/img/portada.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+<a class="saltar" href="#proyectos">Ir a los proyectos</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Angel Romero</a>
+  <nav aria-label="Principal">
+    <a href="#proyectos">Proyectos</a>
+    <a href="#trayectoria">Trayectoria</a>
+    <a href="#contacto">Contacto</a>
+  </nav>
+</header>
+
+<main>
+<section class="portada" id="inicio">
+  <div class="presentacion">
+    <h1>Hago software que encuentra el error antes de que cueste dinero.</h1>
+    <p>Soy Angel Romero, desarrollador junior y estudiante de Ingeniería de Sistemas en Aguachica, Colombia. Construyo aplicaciones para el equipo administrativo de una clínica, y en mi tiempo libre publico código abierto.</p>
+    <div class="acciones">
+      <a class="boton" href="#proyectos">Ver proyectos</a>
+      <a class="boton claro" href="Angel-Romero-CV.pdf">Hoja de vida (PDF)</a>
+    </div>
+  </div>
+
+  <div class="juego">
+    <span class="copia amarilla" aria-hidden="true"></span>
+    <span class="copia azul" aria-hidden="true"></span>
+    <div class="hoja">
+      <div class="hoja-cabeza"><b>Factura FED10035</b><span id="sello" class="sello mal">Con diferencias</span></div>
+      <p class="rotulo">Autorización en el PDF</p>
+      <div class="numero" id="correcto"></div>
+      <p class="rotulo">Número reportado en la factura</p>
+      <div class="numero" id="escrito" role="group" aria-label="Número reportado, toque un dígito para cambiarlo"></div>
+      <p class="veredicto" id="veredicto" aria-live="polite"></p>
+      <div class="hoja-pie"><span>Toque los dígitos de abajo para cambiarlos.</span><button id="corregir" type="button">Corregir</button></div>
+    </div>
+    <p class="nota">Versión mínima de la comparación que hace mi verificador de autorizaciones. Datos ficticios.</p>
+  </div>
+</section>
+
+<section class="banda" id="proyectos">
+  <div class="intro">
+    <h2>Software para una clínica</h2>
+    <p>Trabajo en el Área de Sistemas de la Clínica de Especialistas María Auxiliadora (CEMA). Estas son herramientas para su operación diaria. Las capturas usan facturas y personas ficticias.</p>
+  </div>
+
+  <article class="caso">
+    <div class="texto">
+      <h3>Verificador de autorizaciones</h3>
+      <p>Una factura médica se puede devolver por un dígito mal copiado. Este programa lee los PDF de cada factura, saca los números de autorización y los compara con el reporte oficial (RIPS). Si algo no cuadra, dice qué dígito falla.</p>
+      <ul>
+        <li>Lee texto y hojas escaneadas, con un lector de PDF y OCR propios más Tesseract.</li>
+        <li>Ante la duda no adivina: manda la factura a revisión humana.</li>
+        <li>Se abre en el navegador, sin instalar nada. Ningún archivo sale del computador.</li>
+      </ul>
+      <p class="con">JavaScript, Web Workers, WebAssembly, OCR</p>
+    </div>
+    <figure><button class="ampliar" type="button"><img src="img/verificador.webp" width="1600" height="851" alt="Verificador: una factura con dos dígitos al revés en el número de autorización, resaltados en rojo"></button></figure>
+  </article>
+
+  <article class="caso inverso">
+    <div class="texto">
+      <h3>Organizador de radicaciones</h3>
+      <p>Cada entidad de salud pide las cuentas ordenadas y nombradas a su manera. La aplicación reconoce archivos desordenados por su contenido, avisa qué le falta a cada factura y arma los paquetes que exige cada entidad.</p>
+      <p class="cifra"><b>11</b> entidades, cada una con sus reglas: Nueva EPS, Sanitas, SURA, Ecopetrol, ADRES y otras seis.</p>
+      <p class="con">JavaScript, File System Access API, Excel y ZIP generados en el navegador</p>
+    </div>
+    <figure><button class="ampliar" type="button"><img loading="lazy" src="img/radicacion.webp" width="1800" height="1125" alt="Organizador de radicaciones: lista de facturas listas y dos a las que les falta el RIPS"></button></figure>
+  </article>
+
+  <article class="portal">
+    <div class="texto">
+      <h3>Portal de intranet</h3>
+      <p>Un solo lugar para el trabajo interno de la clínica. No publico capturas porque maneja información clínica y de personas; este es el mapa de lo que reúne.</p>
+    </div>
+    <ul class="modulos">
+      <li><b>Chat interno</b>Conversación entre el personal dentro de la intranet.</li>
+      <li><b>Medicamentos</b>Aviso de los que están próximos a vencer.</li>
+      <li><b>Historias clínicas</b>Consulta desde el portal.</li>
+      <li><b>Matriz de riesgo</b>Consulta en listas de personas por contratar y contrapartes.</li>
+    </ul>
+  </article>
+
+  <article class="caso">
+    <div class="texto">
+      <h3>MesaPRO, mesa de ayuda</h3>
+      <p>Los empleados reportan un problema, Sistemas lo toma y la gerencia ve los tiempos de respuesta. Incluye mensajes privados, métricas, copias de seguridad y actualizaciones firmadas.</p>
+      <p>Lo empaqueté en dos ejecutables: uno instala el servidor completo sin internet y el otro es el cliente de escritorio, que lo encuentra solo en la red.</p>
+      <p class="con">PHP, MariaDB, Nginx, Rust, WebView2</p>
+    </div>
+    <figure class="doble">
+      <button class="ampliar" type="button"><img loading="lazy" src="img/mesapro-tickets.webp" width="1300" height="812" alt="MesaPRO: tablero de tickets con estado, prioridad y responsable"></button>
+      <button class="ampliar" type="button"><img loading="lazy" src="img/mesapro-chat.webp" width="1300" height="812" alt="MesaPRO: mensajes privados entre empleados"></button>
+    </figure>
+  </article>
+</section>
+
+<section class="banda amarillo" id="municipios">
+  <div class="intro">
+    <h2>Municipios Colombia</h2>
+    <p>Un observatorio público para saber si un municipio publica sus cuentas, qué servicios recibe su gente y cómo gasta. Cada cifra lleva su fuente oficial y su periodo.</p>
+  </div>
+  <dl class="datos">
+    <div><dt>1.104</dt><dd>municipios, cada uno con su ficha</dd></div>
+    <div><dt>12</dt><dd>fuentes oficiales cruzadas por código DIVIPOLA</dd></div>
+    <div><dt>0</dt><dd>frameworks en el sitio publicado: HTML, CSS y JavaScript</dd></div>
+  </dl>
+  <figure class="escena">
+    <button class="ampliar grande" type="button"><img loading="lazy" src="img/municipios-portada.webp" width="1440" height="900" alt="Portada de Municipios Colombia con el mapa del país coloreado por índice municipal"></button>
+    <button class="ampliar movil" type="button"><img loading="lazy" src="img/municipios-movil.webp" width="390" height="844" alt="Ficha de un municipio en el celular"></button>
+  </figure>
+  <div class="acciones">
+    <a class="boton" href="https://soyangelromero.github.io/municipios-colombia/">Abrir el observatorio</a>
+    <a class="boton claro" href="https://github.com/soyangelromero/municipios-colombia">Ver el código</a>
+  </div>
+</section>
+
+<section class="banda tinta" id="inocuapp">
+  <article class="caso">
+    <div class="texto">
+      <p class="premio">Primer puesto, Reto ZCAR 2026</p>
+      <h2>InocuApp</h2>
+      <p>Reemplaza las planillas en papel con las que una planta de alimentos vigila sus puntos críticos. Si una temperatura se sale del límite, avisa, retiene el lote y no lo suelta hasta que alguien registre la corrección.</p>
+      <p>Lo presentamos en equipo de cuatro estudiantes de la UNAD; yo desarrollé la aplicación web. Los sensores del prototipo son simulados.</p>
+      <ul>
+        <li>Cuatro roles y dos empresas con datos separados.</li>
+        <li>122 pruebas automáticas de punta a punta.</li>
+      </ul>
+      <p class="con">JavaScript, Cloudflare Workers, D1, Playwright</p>
+      <div class="acciones"><a class="boton" href="https://inocuidad-zcar.soyangelromero.workers.dev">Abrir el prototipo</a></div>
+    </div>
+    <figure><button class="ampliar" type="button"><img loading="lazy" src="img/inocuapp.webp" width="1188" height="900" alt="InocuApp: tablero con una desviación de temperatura en cocción y el aviso de lote retenido"></button></figure>
+  </article>
+</section>
+
+<section class="banda" id="abierto">
+  <div class="intro"><h2>Código abierto</h2><p>Herramientas que hice porque las necesitaba. Todas son públicas y cualquiera puede revisarlas.</p></div>
+  <div class="abierto">
+    <figure><button class="ampliar" type="button"><img loading="lazy" src="img/lupa.webp" width="1400" height="898" alt="Lupa: la búsqueda «factura luz» encuentra texto dentro de una imagen"></button><figcaption>Lupa encuentra «factura luz» dentro de una foto.</figcaption></figure>
+    <ul class="repos">
+      <li><a href="https://github.com/soyangelromero/lupa"><b>Lupa</b><span>Busca archivos por lo que dicen por dentro, incluso en fotos y escaneos. Windows y Linux, sin internet.</span><i>Rust, OCR</i></a></li>
+      <li><a href="https://github.com/soyangelromero/the-box"><b>The Box</b><span>Xbox Cloud Gaming y juego remoto en Linux, con generación de fotogramas de 30 a 60 FPS.</span><i>Rust, GLSL</i></a></li>
+      <li><a href="https://github.com/soyangelromero/Markitdown-for-Everyone"><b>Markitdown for Everyone</b><span>Convierte PDF escaneados, imágenes y documentos de Office a Markdown. Publicado en PyPI.</span><i>Python</i></a></li>
+      <li><a href="https://www.kaggle.com/code/avispese/municipios-colombia-del-reclamo-al-piloto"><b>Del reclamo al piloto</b><span>Recomienda soluciones según las necesidades y la capacidad de cada municipio, con el modelo E5.</span><i>Python, notebook</i></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda rosa" id="trayectoria">
+  <div class="intro"><h2>Trayectoria</h2></div>
+  <div class="vida">
+    <ol class="cargos">
+      <li><span>Jun. 2026 a hoy</span><div><h3>Clínica de Especialistas María Auxiliadora</h3><p>Desarrollo de software empresarial junior, Área de Sistemas. Aplicaciones internas, automatización de procesos y consultas en SQL Server. Cargo contractual: auxiliar administrativo.</p></div></li>
+      <li><span>2020 a 2026</span><div><h3>Iglesia Alianza Los Olivos</h3><p>Desarrollo web y administración de TI: sitio web, plataformas digitales y herramientas en la nube.</p></div></li>
+      <li><span>2022 a 2024</span><div><h3>Taller García</h3><p>Software contable, facturación electrónica y solución de incidencias.</p></div></li>
+      <li><span>Desde 2025</span><div><h3>Ingeniería de Sistemas, UNAD</h3><p>En curso, 46 créditos aprobados. Español nativo, inglés A2.</p></div></li>
+    </ol>
+    <div class="metodo">
+      <h3>Cómo trabajo</h3>
+      <p>Desarrollo con asistencia de Claude Code y Codex. Yo hablo con quien va a usar el programa, defino las reglas, pruebo con casos reales y decido qué se entrega.</p>
+      <h3>Con qué</h3>
+      <dl>
+        <div><dt>Interfaz</dt><dd>JavaScript, TypeScript, React, HTML, CSS</dd></div>
+        <div><dt>Servidor</dt><dd>Python, PHP, Rust, Cloudflare Workers</dd></div>
+        <div><dt>Datos</dt><dd>SQL Server, MariaDB, SQLite</dd></div>
+        <div><dt>Calidad</dt><dd>Git, GitHub Actions, Playwright</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="banda tinta contacto" id="contacto">
+  <img loading="lazy" src="img/angel.webp" width="465" height="594" alt="Angel Romero">
+  <div>
+    <h2>¿Tiene un proceso que todavía se hace a mano?</h2>
+    <p>Busco un equipo de desarrollo donde seguir creciendo. Escríbame y conversamos.</p>
+    <a class="correo" href="mailto:iangelromero@outlook.com">iangelromero@outlook.com</a>
+    <div class="acciones">
+      <a class="boton" href="https://www.linkedin.com/in/angel-romero-31ab98291/">LinkedIn</a>
+      <a class="boton claro" href="https://github.com/soyangelromero">GitHub</a>
+      <a class="boton claro" href="Angel-Romero-CV.pdf">Hoja de vida (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="visor" aria-label="Captura ampliada"><button type="button" id="cerrar">Cerrar</button><div><img alt=""></div></dialog>
+<script src="app.js"></script>
+</body>
+</html>
