@@ -29,12 +29,9 @@ a{color:inherit}
 .barra .marca{font-weight:780;font-stretch:112%;font-size:19px}
 nav{display:flex;gap:clamp(14px,3vw,34px)}
 
-.portada{display:grid;grid-template-columns:minmax(0,1fr) min(28vw,360px);column-gap:clamp(32px,6vw,88px);overflow-x:clip;padding-top:clamp(36px,5vw,72px)}
-.portada h1{grid-column:1/-1}
-.retrato{align-self:end;width:100%;margin-top:calc(min(13.4vw,176px)*-.82)}
-.presentacion{padding:clamp(26px,3vw,44px) 0 clamp(48px,5vw,76px)}
+.portada{overflow-x:clip;padding-top:clamp(36px,5vw,72px)}
+.presentacion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,6vw,88px);padding:clamp(26px,3vw,44px) 0 clamp(48px,5vw,76px)}
 .presentacion p{max-width:35em;font-size:19px}
-.presentacion p+p{margin-top:16px}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .boton{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--tinta);color:#fff;border:2px solid var(--tinta);border-radius:4px;font-weight:650;text-decoration:none;transition:background .15s,color .15s}
 .boton.claro{background:transparent;color:var(--tinta)}
@@ -133,16 +130,15 @@ dialog img{margin:auto;max-height:none}
 #cerrar{display:block;margin-left:auto;min-height:52px;padding:0 22px;border:0;background:none;color:inherit;font:650 16px Archivo,sans-serif;cursor:pointer}
 
 @media(max-width:900px){
-  .portada,.caso,.caso.ancho,.caso.inverso,.portal,.abierto,.vida{grid-template-columns:minmax(0,1fr)}
+  .presentacion,.caso,.caso.ancho,.caso.inverso,.portal,.abierto,.vida{grid-template-columns:minmax(0,1fr)}
   .caso.inverso .texto{order:0}
   .numero>*{height:clamp(48px,11vw,76px);font-size:clamp(28px,8vw,56px)}
 }
-@media(min-width:601px) and (max-width:900px){.portada{grid-template-columns:minmax(0,1fr) 28vw;column-gap:32px}}
 @media(max-width:600px){
   body{font-size:16px}
   .barra{height:58px}.barra .marca{font-size:17px}nav{gap:18px}nav a{font-size:16px}nav a[href="#trayectoria"]{display:none}
   .marca{white-space:nowrap}
-  .portada{padding-top:34px}.presentacion{padding-bottom:34px}.retrato{justify-self:end;width:64%;margin-top:0}
+  .portada{padding-top:34px}.presentacion{padding-bottom:34px}
   
   /* Las capturas de celular van en una fila que se desliza con el dedo. */
   .doble,.escena{display:flex;gap:14px;margin:0 -20px;padding:4px 20px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
