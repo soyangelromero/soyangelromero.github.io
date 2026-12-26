@@ -16,7 +16,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=5">
+<link rel="stylesheet" href="estilos.css?v=6">
 </head>
 <body>
 <a class="saltar" href="#proyectos">Ir a los proyectos</a>
@@ -32,6 +32,7 @@
 
 <main>
 <section class="portada tinta" id="inicio">
+  <canvas id="campo" aria-hidden="true"></canvas>
   <h1 aria-label="Bienvenido al futuro."><span aria-hidden="true">Bienvenido al <span class="palabra">fu<span id="par"><i>t</i><i>u</i></span>ro.</span></span></h1>
   <div class="presentacion">
     <p>Soy Angel Romero, programador de Aguachica, Cesar. Empecé con la página web de una iglesia, seguí con software contable para un taller y hoy trabajo en una clínica. También estudio Ingeniería de Sistemas en la UNAD.</p>
@@ -116,23 +117,26 @@
   </article>
 </section>
 
-<section class="banda amarillo" id="municipios">
+<section class="banda tinta" id="municipios">
+  <div class="cielo">
   <div class="intro">
     <h2>Municipios Colombia</h2>
     <p>Un observatorio público para saber si un municipio publica sus cuentas, qué servicios recibe su gente y cómo gasta. Cubre 1.104 municipios con 12 fuentes oficiales que cruzo por código DIVIPOLA, y cada cifra muestra de dónde sale y de qué periodo es.</p>
     <p class="con">Python para los datos. HTML, CSS y JavaScript en el sitio, sin frameworks.</p>
+    <div class="acciones">
+      <a class="boton" href="https://soyangelromero.github.io/municipios-colombia/">Abrir el observatorio</a>
+      <a class="boton claro" href="https://github.com/soyangelromero/municipios-colombia">Ver el código</a>
+    </div>
+  </div>
+  <canvas id="mapa" role="img" aria-label="Mapa de Colombia formado por 1.104 puntos, uno por municipio, con Aguachica resaltada"></canvas>
   </div>
   <figure class="escena">
     <button class="ampliar grande" type="button"><picture><source media="(max-width:600px)" srcset="img/municipios-portada-m.webp" width="780" height="1688"><img loading="lazy" src="img/municipios-portada.webp" width="1440" height="900" alt="Portada de Municipios Colombia con el mapa del país coloreado por índice municipal"></picture></button>
     <button class="ampliar movil" type="button"><img loading="lazy" src="img/municipios-movil.webp" width="390" height="844" alt="Ficha de un municipio en el celular"></button>
   </figure>
-  <div class="acciones">
-    <a class="boton" href="https://soyangelromero.github.io/municipios-colombia/">Abrir el observatorio</a>
-    <a class="boton claro" href="https://github.com/soyangelromero/municipios-colombia">Ver el código</a>
-  </div>
 </section>
 
-<section class="banda tinta" id="inocuapp">
+<section class="banda amarillo" id="inocuapp">
   <article class="caso">
     <div class="texto">
       <h2>InocuApp</h2>
@@ -162,7 +166,7 @@
   <div class="intro"><h2>Trayectoria</h2></div>
   <div class="vida">
     <ol class="cargos">
-      <li><span>Jun. 2026 a hoy</span><div><h3>Clínica de Especialistas María Auxiliadora</h3><p>Desarrollo de software empresarial junior, Área de Sistemas. Aplicaciones internas, automatización de procesos y consultas en SQL Server. Cargo contractual: auxiliar administrativo.</p></div></li>
+      <li><span>Jun. 2026 a hoy</span><div><h3>Clínica de Especialistas María Auxiliadora</h3><p>Desarrollo de software empresarial junior, Área de Sistemas. Aplicaciones internas, automatización de procesos y consultas en SQL Server.</p></div></li>
       <li><span>2020 a 2026</span><div><h3>Iglesia Alianza Los Olivos</h3><p>Desarrollo web y administración de TI: sitio web, plataformas digitales y herramientas en la nube.</p></div></li>
       <li><span>2022 a 2024</span><div><h3>Taller García</h3><p>Software contable, facturación electrónica y solución de incidencias.</p></div></li>
       <li><span>Desde 2025</span><div><h3>Ingeniería de Sistemas, UNAD</h3><p>En curso, 46 créditos aprobados. Español nativo, inglés A2.</p></div></li>
@@ -196,5 +200,6 @@
 
 <dialog id="visor" aria-label="Captura ampliada"><button type="button" id="cerrar">Cerrar</button><div><img alt=""></div></dialog>
 <script src="app.js?v=4"></script>
+<script src="futuro.js?v=1"></script>
 </body>
 </html>

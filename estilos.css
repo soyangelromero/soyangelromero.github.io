@@ -29,8 +29,10 @@ a{color:inherit}
 .barra .marca{font-weight:780;font-stretch:112%;font-size:19px}
 nav{display:flex;gap:clamp(14px,3vw,34px)}
 
-.portada{overflow-x:clip;padding-top:clamp(36px,5vw,72px)}
-.presentacion{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,6vw,88px);padding:clamp(26px,3vw,44px) 0 clamp(48px,5vw,76px)}
+.portada{position:relative;display:grid;grid-template-rows:auto 1fr;min-height:min(calc(100svh - 64px),940px);overflow:clip;padding-top:clamp(36px,5vw,72px)}
+.portada>*{position:relative}
+#campo{position:absolute;inset:0;width:100%;height:100%}
+.presentacion{align-self:end;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px clamp(32px,6vw,88px);padding:clamp(26px,3vw,44px) 0 clamp(48px,5vw,76px)}
 .presentacion p{max-width:35em;font-size:19px}
 .acciones{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .boton{display:inline-flex;align-items:center;min-height:50px;padding:0 24px;background:var(--tinta);color:#fff;border:2px solid var(--tinta);border-radius:4px;font-weight:650;text-decoration:none;transition:background .15s,color .15s}
@@ -82,21 +84,21 @@ nav{display:flex;gap:clamp(14px,3vw,34px)}
 
 .amarillo{background:var(--amarillo)}
 .escena{position:relative;margin-top:48px;padding-right:9%}
-.escena .movil{position:absolute;right:0;bottom:-28px;width:21%;border:6px solid var(--tinta);border-radius:20px}
-#municipios .acciones{margin-top:52px}
+.escena .movil{position:absolute;right:0;bottom:-28px;width:21%;border:6px solid #8fb2f5;border-radius:20px}
+.cielo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
+#mapa{display:block;width:100%;height:min(92svh,860px);touch-action:pan-y}
 #municipios .con{font-size:16px;font-weight:600}
+#inocuapp .caso{margin-top:0}
 .enlace{display:inline-flex;align-items:center;min-height:50px;padding:0 10px;color:#fff;font-weight:650;text-underline-offset:5px}
 .enlace:hover{color:var(--amarillo)}
 
 .tinta{background:var(--tinta);color:#e4e7fb}
 .tinta h1,.tinta h2,.tinta h3{color:#fff}
-.tinta .caso{margin-top:0}
 .tinta strong{color:var(--amarillo)}
 .tinta .con{color:#bcc4f2}
 .tinta .boton{background:var(--amarillo);border-color:var(--amarillo);color:var(--tinta)}
 .tinta .boton.claro{background:transparent;border-color:#fff;color:#fff}
 .tinta .boton:hover{background:#fff;border-color:#fff;color:var(--tinta)}
-.tinta .ampliar{border:0}
 .tinta :focus-visible,.barra :focus-visible{outline-color:var(--amarillo)}
 .hoja :focus-visible{outline-color:var(--rojo)}
 
@@ -130,7 +132,7 @@ dialog img{margin:auto;max-height:none}
 #cerrar{display:block;margin-left:auto;min-height:52px;padding:0 22px;border:0;background:none;color:inherit;font:650 16px Archivo,sans-serif;cursor:pointer}
 
 @media(max-width:900px){
-  .presentacion,.caso,.caso.ancho,.caso.inverso,.portal,.abierto,.vida{grid-template-columns:minmax(0,1fr)}
+  .presentacion,.cielo,.caso,.caso.ancho,.caso.inverso,.portal,.abierto,.vida{grid-template-columns:minmax(0,1fr)}
   .caso.inverso .texto{order:0}
   .numero>*{height:clamp(48px,11vw,76px);font-size:clamp(28px,8vw,56px)}
 }
@@ -144,7 +146,8 @@ dialog img{margin:auto;max-height:none}
   .doble,.escena{display:flex;gap:14px;margin:0 -20px;padding:4px 20px 30px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:20px;scrollbar-width:none}
   .escena{margin-top:36px}
   .doble>*,.doble>:last-child,.escena .grande,.escena .movil{position:static;flex:0 0 66%;width:auto;margin:0;border:5px solid var(--tinta);border-radius:22px;scroll-snap-align:start;align-self:start}
-  #municipios .acciones{margin-top:14px}
+  .escena .grande,.escena .movil{border-color:#8fb2f5}
+  #mapa{height:126vw}
   #inocuapp .ampliar{width:78%;margin:auto;border-radius:20px}
   .hoja-cabeza{font-size:16px}.sello{font-size:13px;padding:2px 9px}
   .presentacion p{font-size:17px}.intro p,.contacto p{font-size:17px}
@@ -154,4 +157,11 @@ dialog img{margin:auto;max-height:none}
   dialog img{width:auto;max-width:900px}
 }
 @media(max-width:350px){.barra .marca{font-size:15px}nav{gap:12px}nav a{font-size:15px}}
+/* Las capturas llegan inclinadas y se enderezan al bajar la página. */
+@supports(animation-timeline:view()){
+  @media(prefers-reduced-motion:no-preference){
+    .caso figure,.escena{animation:enderezar linear both;animation-timeline:view();animation-range:entry 0% cover 42%}
+  }
+}
+@keyframes enderezar{from{transform:perspective(1300px) rotateX(24deg) scale(.9)}to{transform:none}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
