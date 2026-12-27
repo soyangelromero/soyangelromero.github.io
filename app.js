@@ -1,5 +1,14 @@
 'use strict';
 {
+  // El botón de idioma recuerda la elección para la próxima visita.
+  const T = document.documentElement.lang === 'en'
+    ? { ok: 'The number matches. The invoice can go ahead.', uno: 'One digit is wrong.', reves: 'Two digits are swapped.', dos: 'Two digits are wrong.', varios: 'Several digits are wrong.',
+        digito: 'Digit', falla: ', does not match', bien: 'Correct', mal: 'Mismatch', dañar: 'Break it again', corregir: 'Fix it', ampliar: 'Enlarge: ' }
+    : { ok: 'El número coincide. La factura puede seguir.', uno: 'Tiene un dígito cambiado.', reves: 'Tiene dos dígitos al revés.', dos: 'Tiene dos dígitos cambiados.', varios: 'Tiene varios dígitos distintos.',
+        digito: 'Dígito', falla: ', no coincide', bien: 'Correcta', mal: 'Con diferencias', dañar: 'Dañar otra vez', corregir: 'Corregir', ampliar: 'Ampliar: ' };
+  const idioma = document.querySelector('.idioma');
+  idioma.onclick = () => { try { localStorage.setItem('idioma', idioma.lang); } catch {} };
+
   // Portada: el titular llega con dos letras al revés y se corrige.
   const par = document.getElementById('par'), quieto = matchMedia('(prefers-reduced-motion:reduce)');
   let espera;
@@ -38,11 +47,11 @@
 
   function explicar() {
     const mal = escrito.map((d, i) => (d === correcto[i] ? -1 : i)).filter(i => i >= 0);
-    if (!mal.length) return 'El número coincide. La factura puede seguir.';
-    if (mal.length === 1) return 'Tiene un dígito cambiado.';
+    if (!mal.length) return T.ok;
+    if (mal.length === 1) return T.uno;
     const [a, b] = mal;
-    if (mal.length === 2 && b === a + 1 && escrito[a] === correcto[b] && escrito[b] === correcto[a]) return 'Tiene dos dígitos al revés.';
-    return mal.length === 2 ? 'Tiene dos dígitos cambiados.' : 'Tiene varios dígitos distintos.';
+    if (mal.length === 2 && b === a + 1 && escrito[a] === correcto[b] && escrito[b] === correcto[a]) return T.reves;
+    return mal.length === 2 ? T.dos : T.varios;
   }
 
   function pintar() {
@@ -51,13 +60,13 @@
       const falla = escrito[i] !== correcto[i];
       b.textContent = escrito[i];
       b.classList.toggle('falla', falla);
-      b.setAttribute('aria-label', `Dígito ${i + 1}: ${escrito[i]}${falla ? ', no coincide' : ''}`);
+      b.setAttribute('aria-label', `${T.digito} ${i + 1}: ${escrito[i]}${falla ? T.falla : ''}`);
     });
-    $('sello').textContent = bien ? 'Correcta' : 'Con diferencias';
+    $('sello').textContent = bien ? T.bien : T.mal;
     $('sello').className = 'sello ' + (bien ? 'bien' : 'mal');
     $('veredicto').textContent = explicar();
     $('veredicto').className = 'veredicto ' + (bien ? 'bien' : 'mal');
-    $('corregir').textContent = bien ? 'Dañar otra vez' : 'Corregir';
+    $('corregir').textContent = bien ? T.dañar : T.corregir;
   }
   $('corregir').onclick = () => { escrito = [...(escrito.join('') === correcto ? '300100447' : correcto)]; pintar(); };
   pintar();
@@ -66,7 +75,7 @@
   const visor = $('visor'), grande = visor.querySelector('img');
   for (const b of document.querySelectorAll('.ampliar')) {
     const img = b.querySelector('img');
-    b.setAttribute('aria-label', 'Ampliar: ' + img.alt);
+    b.setAttribute('aria-label', T.ampliar + img.alt);
     b.onclick = () => { grande.src = img.src; grande.alt = img.alt; visor.showModal(); };
   }
   $('cerrar').onclick = () => visor.close();

@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angel Romero, software developer</title>
+<meta name="description" content="Angel Romero's portfolio: software for a clinic, an open data site covering 1,104 Colombian municipalities, and open source apps.">
+<meta name="theme-color" content="#16216e">
+<link rel="canonical" href="https://soyangelromero.github.io/en/">
+<link rel="alternate" hreflang="es" href="https://soyangelromero.github.io/">
+<link rel="alternate" hreflang="en" href="https://soyangelromero.github.io/en/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:url" content="https://soyangelromero.github.io/en/">
+<meta property="og:title" content="Angel Romero, software developer">
+<meta property="og:description" content="Software for a clinic, public data on 1,104 municipalities, and open source apps.">
+<meta property="og:image" content="https://soyangelromero.github.io/img/portada-en.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../img/icono.svg" type="image/svg+xml">
+<link rel="preload" href="../fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../estilos.css?v=7">
+</head>
+<body>
+<a class="saltar" href="#proyectos">Skip to projects</a>
+
+<header class="barra">
+  <a class="marca" href="#inicio">Angel Romero</a>
+  <nav aria-label="Main">
+    <a href="#proyectos">Projects</a>
+    <a href="#trayectoria">Experience</a>
+    <a href="#contacto">Contact</a>
+    <a class="idioma" href="../" hreflang="es" lang="es" aria-label="ES, ver en español">ES</a>
+  </nav>
+</header>
+
+<main>
+<section class="portada tinta" id="inicio">
+  <canvas id="campo" aria-hidden="true"></canvas>
+  <h1 aria-label="Welcome to the future."><span aria-hidden="true">Welcome to the <span class="palabra">fu<span id="par"><i>t</i><i>u</i></span>re.</span></span></h1>
+  <div class="presentacion">
+    <p>I'm Angel Romero, a programmer from Aguachica, Colombia. I started with a church website, moved on to accounting software for a repair shop, and now I work at a clinic.</p>
+    <div>
+    <p>Did you spot the two swapped letters? One of my programs looks for mistakes like that in medical invoices. <button id="repetir" type="button">Watch again</button></p>
+    <div class="acciones">
+      <a class="boton" href="#proyectos">See projects</a>
+      <a class="boton claro" href="#municipios">Municipios Colombia</a>
+      <a class="enlace" href="../Angel-Romero-Resume.pdf">Résumé (PDF)</a>
+    </div>
+    </div>
+  </div>
+</section>
+
+<section class="banda" id="proyectos">
+  <div class="intro">
+    <h2>Software for a clinic</h2>
+    <p>I work in the IT department of Clínica de Especialistas María Auxiliadora (CEMA). These are tools for its daily operation. The screenshots are in Spanish and use made-up invoices and people.</p>
+  </div>
+
+  <article class="caso ancho">
+    <div class="texto">
+      <div><h3>Authorization checker</h3>
+      <p>In Colombia, an insurer can return a medical invoice over a single mistyped digit. This program pulls the authorization numbers out of the PDFs, compares them with the official billing report (RIPS) and points to the digit that's wrong.</p></div>
+      <div>
+      <p>It reads both text PDFs and scanned pages, with a reader and an OCR engine I wrote plus Tesseract. When it can't read a number with confidence, it leaves the invoice for a person to review. It runs in the browser and the files never leave the computer.</p>
+      <p class="con">JavaScript, Web Workers, WebAssembly, OCR</p>
+      </div>
+    </div>
+  <div class="juego">
+    <div class="pila">
+    <span class="copia amarilla" aria-hidden="true"></span>
+    <span class="copia azul" aria-hidden="true"></span>
+    <div class="hoja">
+      <div class="hoja-cabeza"><b>Invoice FED10035</b><span id="sello" class="sello mal">Mismatch</span></div>
+      <p class="rotulo">Authorization in the PDF</p>
+      <div class="numero" id="correcto"></div>
+      <p class="rotulo">Number reported on the invoice</p>
+      <div class="numero" id="escrito" role="group" aria-label="Reported number, tap a digit to change it"></div>
+      <p class="veredicto" id="veredicto" aria-live="polite"></p>
+      <div class="hoja-pie"><span>Tap the digits in the bottom row to change them.</span><button id="corregir" type="button">Fix it</button></div>
+    </div>
+    </div>
+    <p class="nota">A small version to try out, with made-up data.</p>
+  </div>
+    <figure><button class="ampliar" type="button"><picture><source media="(max-width:600px)" srcset="../img/verificador-m.webp" width="836" height="814"><img src="../img/verificador.webp" width="1600" height="851" alt="Authorization checker: an invoice with two swapped digits in its authorization number, highlighted in red"></picture></button></figure>
+  </article>
+
+  <article class="caso inverso">
+    <div class="texto">
+      <h3>Claims organizer</h3>
+      <p>Every health insurer wants its claims sorted and named its own way. The app recognizes files by their content, warns about what each invoice is missing and builds the packages ready to submit.</p>
+      <p>It currently handles the rules of 11 organizations, including Nueva EPS, Sanitas, SURA, Ecopetrol and ADRES.</p>
+      <p class="con">JavaScript, File System Access API, Excel and ZIP files generated in the browser</p>
+    </div>
+    <figure><button class="ampliar" type="button"><picture><source media="(max-width:600px)" srcset="../img/radicacion-m.webp" width="780" height="680"><img loading="lazy" src="../img/radicacion.webp" width="1800" height="1125" alt="Claims organizer: a list of invoices that are ready and two that are missing their RIPS file"></picture></button></figure>
+  </article>
+
+  <article class="portal">
+    <div class="texto">
+      <h3>Intranet portal</h3>
+      <p>It brings staff chat and several lookups together on the clinic's intranet. I don't publish screenshots because it shows medical records and personal data.</p>
+    </div>
+    <dl class="modulos">
+      <div><dt>Staff chat</dt><dd>Messages between employees.</dd></div>
+      <div><dt>Medication</dt><dd>What is about to expire.</dd></div>
+      <div><dt>Medical records</dt><dd>Lookup from the portal.</dd></div>
+      <div><dt>Risk matrix</dt><dd>Checks new hires and business partners against lists.</dd></div>
+    </dl>
+  </article>
+
+  <article class="caso">
+    <div class="texto">
+      <h3>MesaPRO, a help desk</h3>
+      <p>Employees report a problem, IT picks it up and management sees the response times. It includes private messages, metrics, backups and signed updates.</p>
+      <p>I packaged it as two executables: one installs the whole server without internet access, and the other is the desktop client, which finds the server on the network by itself.</p>
+      <p class="con">PHP, MariaDB, Nginx, Rust, WebView2</p>
+    </div>
+    <figure class="doble">
+      <button class="ampliar" type="button"><picture><source media="(max-width:600px)" srcset="../img/mesapro-tickets-m.webp" width="375" height="812"><img loading="lazy" src="../img/mesapro-tickets.webp" width="1300" height="812" alt="MesaPRO: ticket board with status, priority and assignee"></picture></button>
+      <button class="ampliar" type="button"><picture><source media="(max-width:600px)" srcset="../img/mesapro-detalle-m.webp" width="375" height="812"><img loading="lazy" src="../img/mesapro-chat.webp" width="1300" height="812" alt="MesaPRO: private messages between employees"></picture></button>
+    </figure>
+  </article>
+</section>
+
+<section class="banda tinta" id="municipios">
+  <div class="cielo">
+  <div class="intro">
+    <h2>Municipios Colombia</h2>
+    <p>A public site for checking whether a municipality publishes its accounts, what services its people get and how it spends. It covers 1,104 municipalities using 12 official sources, joined by Colombia's municipal code (DIVIPOLA), and every figure shows its source and period.</p>
+    <p class="con">Python for the data. HTML, CSS and JavaScript on the site, no frameworks.</p>
+    <div class="acciones">
+      <a class="boton" href="https://soyangelromero.github.io/municipios-colombia/">Open the site (Spanish)</a>
+      <a class="boton claro" href="https://github.com/soyangelromero/municipios-colombia">View the code</a>
+    </div>
+  </div>
+  <canvas id="mapa" role="img" aria-label="Map of Colombia made of 1,104 dots, one per municipality, with Aguachica highlighted"></canvas>
+  </div>
+  <figure class="escena">
+    <button class="ampliar grande" type="button"><picture><source media="(max-width:600px)" srcset="../img/municipios-portada-m.webp" width="780" height="1688"><img loading="lazy" src="../img/municipios-portada.webp" width="1440" height="900" alt="Municipios Colombia home page, with a map of the country colored by municipal index"></picture></button>
+    <button class="ampliar movil" type="button"><img loading="lazy" src="../img/municipios-movil.webp" width="390" height="844" alt="A municipality's page on a phone"></button>
+  </figure>
+</section>
+
+<section class="banda amarillo" id="inocuapp">
+  <article class="caso">
+    <div class="texto">
+      <h2>InocuApp</h2>
+      <p>It replaces the paper logs a food plant uses to monitor its critical control points. If a temperature goes out of range, it raises an alert, holds the batch and won't release it until someone records the fix.</p>
+      <p>This prototype won <strong>first place in the Reto ZCAR 2026 challenge</strong>. We were a team of four and I built the web app. It has four user roles, keeps each company's data separate and has 122 end-to-end tests. The sensors are simulated.</p>
+      <p class="con">JavaScript, Cloudflare Workers, D1, Playwright</p>
+      <div class="acciones"><a class="boton" href="https://inocuidad-zcar.soyangelromero.workers.dev">Open the prototype (Spanish)</a></div>
+    </div>
+    <figure><button class="ampliar" type="button"><picture><source media="(max-width:600px)" srcset="../img/inocuapp-m.webp" width="720" height="1558"><img loading="lazy" src="../img/inocuapp.webp" width="1188" height="900" alt="InocuApp: dashboard showing a cooking temperature out of range and a batch on hold"></picture></button></figure>
+  </article>
+</section>
+
+<section class="banda" id="abierto">
+  <div class="intro"><h2>Open source</h2></div>
+  <div class="abierto">
+    <figure><button class="ampliar" type="button"><picture><source media="(max-width:600px)" srcset="../img/lupa-m.webp" width="575" height="400"><img loading="lazy" src="../img/lupa.webp" width="1400" height="898" alt="Lupa: searching for “factura luz” finds text inside an image"></picture></button><figcaption>Lupa finds “factura luz” (electricity bill) inside a photo.</figcaption></figure>
+    <ul class="repos">
+      <li><a href="https://github.com/soyangelromero/lupa"><b>Lupa</b><span>Searches files by what they say inside, even photos and scans. Windows and Linux, works offline.</span><i>Rust, OCR</i></a></li>
+      <li><a href="https://github.com/soyangelromero/the-box"><b>The Box</b><span>Xbox Cloud Gaming and remote play on Linux, with frame generation from 30 to 60 FPS.</span><i>Rust, GLSL</i></a></li>
+      <li><a href="https://github.com/soyangelromero/Markitdown-for-Everyone"><b>Markitdown for Everyone</b><span>Converts scanned PDFs, images and Office documents to Markdown. Published on PyPI.</span><i>Python</i></a></li>
+      <li><a href="https://www.kaggle.com/code/avispese/municipios-colombia-del-reclamo-al-piloto"><b>From complaint to pilot</b><span>Recommends solutions based on each municipality's needs and capacity, using the E5 model.</span><i>Python, notebook</i></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="banda" id="trayectoria">
+  <div class="intro"><h2>Experience</h2></div>
+  <div class="vida">
+    <ol class="cargos">
+      <li><span>Jun 2026 to now</span><div><h3>Clínica de Especialistas María Auxiliadora</h3><p>Software development in the IT department: internal applications, process automation and SQL Server queries.</p></div></li>
+      <li><span>2020 to 2026</span><div><h3>Iglesia Alianza Los Olivos</h3><p>Web development and IT administration for a church: website, digital platforms and cloud tools.</p></div></li>
+      <li><span>2022 to 2024</span><div><h3>Taller García</h3><p>Accounting software, electronic invoicing and troubleshooting for a repair shop.</p></div></li>
+      <li><span>Since 2025</span><div><h3>Systems Engineering, UNAD</h3><p>In progress, 46 credits completed. Native Spanish, basic English (A2).</p></div></li>
+    </ol>
+    <div class="metodo">
+      <h3>Technologies</h3>
+      <dl>
+        <div><dt>Frontend</dt><dd>JavaScript, TypeScript, React, HTML, CSS</dd></div>
+        <div><dt>Backend</dt><dd>Python, PHP, Rust, Cloudflare Workers</dd></div>
+        <div><dt>Data</dt><dd>SQL Server, MariaDB, SQLite</dd></div>
+        <div><dt>Quality</dt><dd>Git, GitHub Actions, Playwright</dd></div>
+        <div><dt>AI tools</dt><dd>Claude Code and Codex</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="banda tinta contacto" id="contacto">
+  <div>
+    <h2>Contact</h2>
+    <p>I'm looking for a job as a junior developer. You can reach me by email or on LinkedIn.</p>
+    <a class="correo" href="mailto:iangelromero@outlook.com">iangelromero@outlook.com</a>
+    <div class="acciones">
+      <a class="boton" href="https://www.linkedin.com/in/angel-romero-31ab98291/">LinkedIn</a>
+      <a class="boton claro" href="https://github.com/soyangelromero">GitHub</a>
+      <a class="boton claro" href="../Angel-Romero-Resume.pdf">Résumé (PDF)</a>
+    </div>
+  </div>
+</footer>
+
+<dialog id="visor" aria-label="Enlarged screenshot"><button type="button" id="cerrar">Close</button><div><img alt=""></div></dialog>
+<script src="../app.js?v=5"></script>
+<script src="../futuro.js?v=2"></script>
+</body>
+</html>

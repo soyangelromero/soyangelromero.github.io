@@ -3,10 +3,17 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* Idioma: manda lo que el visitante eligió con el botón; si no ha elegido, el de su navegador. Los buscadores ven siempre esta página. */
+try{const i=localStorage.getItem('idioma')||(navigator.languages||[navigator.language]).map(l=>l.slice(0,2)).find(l=>l==='es'||l==='en');
+if(i==='en'&&!/bot|crawl|spider/i.test(navigator.userAgent))location.replace('en/'+location.hash)}catch{}
+</script>
 <title>Angel Romero, desarrollador de software</title>
 <meta name="description" content="Portafolio de Angel Romero: software para una clínica, un observatorio de 1.104 municipios de Colombia y aplicaciones de código abierto.">
 <meta name="theme-color" content="#16216e">
 <link rel="canonical" href="https://soyangelromero.github.io/">
+<link rel="alternate" hreflang="es" href="https://soyangelromero.github.io/">
+<link rel="alternate" hreflang="en" href="https://soyangelromero.github.io/en/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_CO">
 <meta property="og:url" content="https://soyangelromero.github.io/">
@@ -16,7 +23,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="img/icono.svg" type="image/svg+xml">
 <link rel="preload" href="fuentes/archivo.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="estilos.css?v=6">
+<link rel="stylesheet" href="estilos.css?v=7">
 </head>
 <body>
 <a class="saltar" href="#proyectos">Ir a los proyectos</a>
@@ -27,6 +34,7 @@
     <a href="#proyectos">Proyectos</a>
     <a href="#trayectoria">Trayectoria</a>
     <a href="#contacto">Contacto</a>
+    <a class="idioma" href="en/" hreflang="en" lang="en" aria-label="EN, view in English">EN</a>
   </nav>
 </header>
 
@@ -40,7 +48,8 @@
     <p>¿Vio las dos letras al revés? Uno de mis programas busca errores así en las facturas. <button id="repetir" type="button">Ver otra vez</button></p>
     <div class="acciones">
       <a class="boton" href="#proyectos">Ver proyectos</a>
-      <a class="enlace" href="Angel-Romero-CV.pdf">Hoja de vida en PDF</a>
+      <a class="boton claro" href="#municipios">Municipios Colombia</a>
+      <a class="enlace" href="Angel-Romero-CV.pdf">Hoja de vida</a>
     </div>
     </div>
   </div>
@@ -199,7 +208,7 @@
 </footer>
 
 <dialog id="visor" aria-label="Captura ampliada"><button type="button" id="cerrar">Cerrar</button><div><img alt=""></div></dialog>
-<script src="app.js?v=4"></script>
+<script src="app.js?v=5"></script>
 <script src="futuro.js?v=2"></script>
 </body>
 </html>
